@@ -80,10 +80,13 @@ func (x *Duration) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON decodes a time.Duration from JSON.
 func (x *Duration) UnmarshalJSON(b []byte) error {
-	var v time.Duration
+	var v *time.Duration
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
-	x.Store(v)
+	if v == nil {
+		return nil
+	}
+	x.Store(*v)
 	return nil
 }

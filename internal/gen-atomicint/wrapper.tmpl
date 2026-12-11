@@ -98,11 +98,14 @@ func (i *{{ .Name }}) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON decodes JSON into the wrapped {{ .Wrapped }}.
 func (i *{{ .Name }}) UnmarshalJSON(b []byte) error {
-	var v {{ .Wrapped }}
+	var v *{{ .Wrapped }}
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
-	i.Store(v)
+	if v == nil {
+		return nil
+	}
+	i.Store(*v)
 	return nil
 }
 

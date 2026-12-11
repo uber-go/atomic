@@ -79,10 +79,13 @@ func (x *Bool) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON decodes a bool from JSON.
 func (x *Bool) UnmarshalJSON(b []byte) error {
-	var v bool
+	var v *bool
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
-	x.Store(v)
+	if v == nil {
+		return nil
+	}
+	x.Store(*v)
 	return nil
 }

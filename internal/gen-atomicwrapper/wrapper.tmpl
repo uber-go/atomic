@@ -110,11 +110,14 @@ func (x *{{ .Name }}) Store(val {{ .Type }}) {
 
 	// UnmarshalJSON decodes a {{ .Type }} from JSON.
 	func (x *{{ .Name }}) UnmarshalJSON(b []byte) error {
-		var v {{ .Type }}
+		var v *{{ .Type }}
 		if err := json.Unmarshal(b, &v); err != nil {
 			return err
 		}
-		x.Store(v)
+		if v == nil {
+			return nil
+		}
+		x.Store(*v)
 		return nil
 	}
 {{- end }}

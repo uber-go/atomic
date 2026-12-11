@@ -94,11 +94,14 @@ func (i *Int64) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON decodes JSON into the wrapped int64.
 func (i *Int64) UnmarshalJSON(b []byte) error {
-	var v int64
+	var v *int64
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
-	i.Store(v)
+	if v == nil {
+		return nil
+	}
+	i.Store(*v)
 	return nil
 }
 
