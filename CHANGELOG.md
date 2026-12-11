@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Fixed
+- Preserve the current value when unmarshalling JSON `null` into scalar atomic
+  types, matching `encoding/json` behaviour for the corresponding Go primitives.
+
 ## [1.12.0] - 2026-09-17
 ### Added
 - Add `MarshalJSON` and `UnmarshalJSON` method to `atomic.Pointer[T]` type

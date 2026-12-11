@@ -68,10 +68,13 @@ func (x *Float64) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON decodes a float64 from JSON.
 func (x *Float64) UnmarshalJSON(b []byte) error {
-	var v float64
+	var v *float64
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
-	x.Store(v)
+	if v == nil {
+		return nil
+	}
+	x.Store(*v)
 	return nil
 }
